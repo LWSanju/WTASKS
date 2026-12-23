@@ -1,0 +1,65 @@
+﻿# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build-output/
+*.exe
+*.msi
+*.blockmap
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Private configuration
+.env
+.env.*
+config.json
+*.log
+
+# Backups
+*.backup
+*.bak
+wtasks-brand-backup-*/
+package-installer-backup-*.json
+package-before-*.json
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# WTASKS private backups and archives
+desktop-backup/
+desktop-patch-input.zip
+frontend.zip
+installer-setup.ps1
+package-before-installer.json
+package-before-encoding-fix.json
+
+# Generated binaries
+WTASKS-server.exe
+desktop/backend/*.exe
+
+# Local development tools
+.agents/
+.claude/
+.zed/
+.vscode/
+
+
+# Local backup files
+*.backup-*
+*.bak
+*.old
+
+# Migration export archives
+pkg/modules/migration/vikunja-file/*.zip
+
+rest/environments/local.bru

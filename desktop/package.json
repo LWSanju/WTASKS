@@ -1,0 +1,96 @@
+{
+    "name":  "wtasks-desktop",
+    "version":  "0.1.0",
+    "description":  "WTASKS desktop task manager",
+    "main":  "main.js",
+    "repository":  "https://code.vikunja.io/desktop",
+    "license":  "GPL-3.0-or-later",
+    "packageManager":  "pnpm@12.29.0",
+    "author":  {
+                   "name":  "lw_sanju"
+               },
+    "homepage":  "https://vikunja.io",
+    "scripts":  {
+                    "build:frontend":  "cd ../frontend \u0026\u0026 pnpm run build \u0026\u0026 cd ../desktop \u0026\u0026 node prepare-local.js",
+                    "start":  "electron .",
+                    "pack":  "electron-builder --dir",
+                    "dist":  "electron-builder --publish never"
+                },
+    "build":  {
+                  "appId":  "com.lwsanju.wtasks",
+                  "files":  [
+                                "**/*",
+                                "!backend/**/*",
+                                "preload-quick-entry.js"
+                            ],
+                  "productName":  "WTASKS",
+                  "artifactName":  "${productName}-${version}.${ext}",
+                  "icon":  "build/icon.icns",
+                  "protocols":  [
+                                    {
+                                        "name":  "WTASKS",
+                                        "schemes":  [
+                                                        "vikunja-desktop"
+                                                    ]
+                                    }
+                                ],
+                  "linux":  {
+                                "target":  [
+                                               "deb",
+                                               "AppImage",
+                                               "snap",
+                                               "pacman",
+                                               "apk",
+                                               "freebsd",
+                                               "rpm",
+                                               "zip",
+                                               "tar.gz"
+                                           ],
+                                "category":  "Productivity"
+                            },
+                  "win":  {
+                              "target":  [
+                                             "nsis",
+                                             "portable",
+                                             "zip"
+                                         ],
+                              "artifactName":  "WTASKS-${version}.${ext}"
+                          },
+                  "mac":  {
+                              "category":  "public.app-category.productivity",
+                              "target":  [
+                                             "dmg",
+                                             "zip"
+                                         ]
+                          },
+                  "extraResources":  [
+                                         {
+                                             "from":  "backend/WTASKS-server.exe",
+                                             "to":  "backend/WTASKS-server.exe"
+                                         }
+                                     ],
+                  "nsis":  {
+                               "shortcutName":  "WTASKS",
+                               "oneClick":  false,
+                               "allowElevation":  false,
+                               "license":  "LICENSE",
+                               "runAfterFinish":  true,
+                               "artifactName":  "WTASKS-Setup-${version}.${ext}",
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true,
+                               "perMachine":  false
+                           },
+                  "portable":  {
+                                   "artifactName":  "WTASKS-Portable-${version}.${ext}"
+                               }
+              },
+    "devDependencies":  {
+                            "electron":  "45.7.0",
+                            "electron-builder":  "26.18.0",
+                            "unzipper":  "0.12.5"
+                        },
+    "dependencies":  {
+                         "express":  "5.3.0"
+                     }
+}
