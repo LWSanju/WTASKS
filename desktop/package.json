@@ -1,4 +1,4 @@
-{
+﻿{
     "name":  "wtasks-desktop",
     "version":  "0.1.0",
     "description":  "WTASKS desktop task manager",
@@ -54,7 +54,8 @@
                                              "portable",
                                              "zip"
                                          ],
-                              "artifactName":  "WTASKS-${version}.${ext}"
+                              "artifactName":  "WTASKS-${version}.${ext}",
+                              "icon":  "build/icon.ico"
                           },
                   "mac":  {
                               "category":  "public.app-category.productivity",
@@ -79,7 +80,9 @@
                                "allowToChangeInstallationDirectory":  true,
                                "createDesktopShortcut":  true,
                                "createStartMenuShortcut":  true,
-                               "perMachine":  false
+                               "perMachine":  false,
+                               "installerIcon":  "build/icon.ico",
+                               "uninstallerIcon":  "build/icon.ico"
                            },
                   "portable":  {
                                    "artifactName":  "WTASKS-Portable-${version}.${ext}"

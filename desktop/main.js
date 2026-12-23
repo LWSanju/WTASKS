@@ -1,4 +1,4 @@
-const {
+﻿const {
 	app,
 	BrowserWindow,
 	globalShortcut,
@@ -68,13 +68,13 @@ const launchedWithQuickEntry = process.argv.includes('--quick-entry')
 const gotTheLock = app.requestSingleInstanceLock()
 if (!gotTheLock) {
 	app.quit()
-	// Must exit the process immediately — app.quit() is async and the rest of this
+	// Must exit the process immediately â€” app.quit() is async and the rest of this
 	// file would still execute, potentially opening a blank window.
 	process.exit(0)
 }
 
 // AppImages aren't installed, so nothing registers the vikunja-desktop://
-// scheme on the host — write a handler-only desktop file and register it via xdg-mime ourselves.
+// scheme on the host â€” write a handler-only desktop file and register it via xdg-mime ourselves.
 function registerAppImageProtocolHandler() {
 	const appImagePath = process.env.APPIMAGE
 	// Newlines would inject extra desktop-entry keys. Backslashes go through two
@@ -125,7 +125,7 @@ function registerAppImageProtocolHandler() {
 			}
 		})
 	} catch (err) {
-		// Best effort — a failure here only breaks the login deep link
+		// Best effort â€” a failure here only breaks the login deep link
 		console.warn('Failed to register AppImage protocol handler:', err.message)
 	}
 }
@@ -147,7 +147,7 @@ app.on('open-url', (event, url) => {
 	if (mainWindow) {
 		handleDeepLink(url)
 	} else {
-		// Window not ready yet — buffer the URL for processing after createMainWindow()
+		// Window not ready yet â€” buffer the URL for processing after createMainWindow()
 		pendingDeepLinkUrl = url
 	}
 })
@@ -163,7 +163,7 @@ app.on('second-instance', (_event, argv) => {
 	}
 
 	// Reveal the main window. It may be hidden in the tray (not just minimized),
-	// so show() is required — focus() alone won't surface a hidden window, which
+	// so show() is required â€” focus() alone won't surface a hidden window, which
 	// made the app look dead when relaunched while running in the tray.
 	if (mainWindow) {
 		if (mainWindow.isMinimized()) mainWindow.restore()
@@ -220,7 +220,7 @@ ipcMain.handle('oauth:refresh-token', async (_event, apiUrl, refreshToken) => {
 	return oauth.refreshAccessToken(apiUrl, refreshToken)
 })
 
-// ─── Express server ──────────────────────────────────────────────────
+// â”€â”€â”€ Express server â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function startServer(callback) {
 	const eApp = express()
 	let port = 45735
@@ -253,7 +253,7 @@ function startServer(callback) {
 	})
 }
 
-// ─── Zoom ────────────────────────────────────────────────────────────
+// â”€â”€â”€ Zoom â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function zoomConfigPath() {
 	return path.join(app.getPath('userData'), ZOOM_CONFIG_FILE)
 }
@@ -307,7 +307,7 @@ function wireZoomHandlers(win) {
 	})
 }
 
-// ─── Main window ─────────────────────────────────────────────────────
+// â”€â”€â”€ Main window â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function createMainWindow() {
 	mainWindow = new BrowserWindow({
 		width: 1680,
@@ -371,7 +371,7 @@ function createMainWindow() {
 	})
 }
 
-// ─── Quick Entry window ──────────────────────────────────────────────
+// â”€â”€â”€ Quick Entry window â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function getQuickEntryPosition() {
 	const cursorPoint = screen.getCursorScreenPoint()
 	const display = screen.getDisplayNearestPoint(cursorPoint)
@@ -475,7 +475,7 @@ function toggleQuickEntry() {
 	}
 }
 
-// ─── System tray ─────────────────────────────────────────────────────
+// â”€â”€â”€ System tray â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function setupTray() {
 	if (!tray) {
 		// NOTE: load the icon from the app root, not build/. The build/ directory is
@@ -485,7 +485,7 @@ function setupTray() {
 		const iconPath = path.join(__dirname, 'icon.png')
 		const icon = nativeImage.createFromPath(iconPath).resize({width: 16, height: 16})
 		tray = new Tray(icon)
-		tray.setToolTip('Vikunja')
+		tray.setToolTip('WTASKS')
 		tray.on('click', () => {
 			if (mainWindow) {
 				mainWindow.show()
@@ -526,7 +526,7 @@ function setupTray() {
 	tray.setContextMenu(contextMenu)
 }
 
-// ─── IPC handlers ────────────────────────────────────────────────────
+// â”€â”€â”€ IPC handlers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 ipcMain.on('quick-entry:close', () => {
 	hideQuickEntry()
 })
@@ -553,7 +553,7 @@ ipcMain.on('quick-entry:show-main-window', () => {
 	}
 })
 
-// ─── Shortcut management ────────────────────────────────────────────
+// â”€â”€â”€ Shortcut management â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function registerQuickEntryShortcut(shortcut) {
 	if (currentShortcut) {
 		globalShortcut.unregister(currentShortcut)
@@ -575,7 +575,7 @@ function registerQuickEntryShortcut(shortcut) {
 	if (registered) {
 		currentShortcut = shortcut
 	} else {
-		console.warn(`Failed to register global shortcut ${shortcut} — it may be in use by another application`)
+		console.warn(`Failed to register global shortcut ${shortcut} â€” it may be in use by another application`)
 		currentShortcut = null
 	}
 }
@@ -588,7 +588,7 @@ ipcMain.on('desktop:update-quick-entry-shortcut', (_event, shortcut) => {
 	}
 })
 
-// ─── App lifecycle ───────────────────────────────────────────────────
+// â”€â”€â”€ App lifecycle â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 app.whenReady().then(async () => {
 	try {
 		await localBackend.start(app)
@@ -642,7 +642,7 @@ app.on('window-all-closed', () => {
 
 // Quit on termination signals (DE/systemd shutdown, `kill`). Without an explicit
 // handler the app ignores SIGTERM because the tray and express server keep the
-// event loop alive — leaving users to `kill -9`. isQuitting must be set first so
+// event loop alive â€” leaving users to `kill -9`. isQuitting must be set first so
 // the hide-to-tray close handler doesn't swallow the quit.
 for (const signal of ['SIGINT', 'SIGTERM']) {
 	process.on(signal, () => {
@@ -650,3 +650,4 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
 		app.quit()
 	})
 }
+
